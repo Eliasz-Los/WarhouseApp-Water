@@ -1,0 +1,17 @@
+### Get access token with normal user
+
+POST http://localhost:8180/realms/mineral_kdg/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id=mineral_client&client_secret=Z0ocRCCvG0ZtYWN3AGYiiEFl1CkldC2P&username=marcin&password=marcin&grant_type=password&scope=openid
+
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+### Access secured endpoint via user role
+
+GET http://localhost:8081/secured/user HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
