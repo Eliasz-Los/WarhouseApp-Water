@@ -12,6 +12,7 @@ public class Schip {
     private UUID id;
     private String naam;
     private double capaciteit;
+    @Enumerated(EnumType.STRING)
     private SchipStatus status;
 
     @ManyToOne

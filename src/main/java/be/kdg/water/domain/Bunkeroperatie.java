@@ -1,10 +1,7 @@
 package be.kdg.water.domain;
 
 import be.kdg.water.domain.util.BunkerStatus;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -17,6 +14,7 @@ public class Bunkeroperatie {
     private UUID id;
     private long schipNr;
     private LocalDateTime tijdStip;
+    @Enumerated(EnumType.STRING)
     private BunkerStatus status;
 //TODO: bunker status onnodig miss: Bunkeroperatie: "Deze hele operatie werd in de haven uitgevoerd
 // en om de scope te beperken bestaat deze operatie enkel uit het tijdstip en het scheepsnummer."
