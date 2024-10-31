@@ -6,5 +6,5 @@ import be.kdg.water.domain.util.SchipStatus;
 import java.util.UUID;
 
 public record SchipDto(
-        UUID id, String naam, long schipNr, double capaciteit, SchipStatus status, LaadkadeDto laadkade
+        UUID id, String naam, long schipNr, double capaciteit, long aankoopOrderNr, SchipStatus status ,LaadkadeDto laadkade
 ) {}

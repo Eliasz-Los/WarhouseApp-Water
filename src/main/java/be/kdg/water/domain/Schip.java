@@ -12,22 +12,28 @@ public class Schip {
     private UUID id;
     private String naam;
     private long schipNr;
-    private double capaciteit;
+    private double capaciteitInTon;
+    private long aankoopOrderNr;
+
     @Enumerated(EnumType.STRING)
     private SchipStatus status;
 
     @ManyToOne()
     private Laadkade laadkade;
 
-    public Schip(String naam, long schipNr, double capaciteit, SchipStatus status) {
+    public Schip(String naam, long schipNr, double capaciteitInTon, long aankoopOrderNr, SchipStatus status) {
         this.naam = naam;
         this.schipNr = schipNr;
-        this.capaciteit = capaciteit;
+        this.capaciteitInTon = capaciteitInTon;
+        this.aankoopOrderNr = aankoopOrderNr;
         this.status = status;
     }
 
     protected Schip() {}
 
+    public long getAankoopOrderNr() {
+        return aankoopOrderNr;
+    }
 
     public UUID getId() {
         return id;
@@ -45,16 +51,16 @@ public class Schip {
         this.naam = naam;
     }
 
-    public double getCapaciteit() {
-        return capaciteit;
+    public double getCapaciteitInTon() {
+        return capaciteitInTon;
     }
 
     public Laadkade getLaadkade() {
         return laadkade;
     }
 
-    public void setCapaciteit(double capaciteit) {
-        this.capaciteit = capaciteit;
+    public void setCapaciteitInTon(double capaciteit) {
+        this.capaciteitInTon = capaciteit;
     }
 
 
