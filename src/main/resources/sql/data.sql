@@ -24,10 +24,12 @@ INSERT INTO Bunkeroperatie (id, schip_nr, tijd_stip, status) VALUES
 (gen_random_uuid(), 2, '2023-10-02T13:00:00', 'IN_PROGRESS');
 
 -- Insert dummy data for Dockoperatie
-INSERT INTO Dockoperatie (id, arriveer_tijd, vertrek_tijd, inspectieoperatie_id, bunkeroperatie_id) VALUES
+INSERT INTO Dockoperatie (id, arriveer_tijd, vertrek_tijd, inspectieoperatie_id, bunkeroperatie_id, laadkade_id) VALUES
 (gen_random_uuid(), '2023-10-01T09:00:00', '2023-10-01T18:00:00',
  (select id from Inspectieoperatie where schip_nr = 1),
- (select id from Bunkeroperatie where schip_nr = 1)),
+ (select id from Bunkeroperatie where schip_nr = 1),
+   (select id from laadkade where locatie = 'Haven Antwerpen')),
 (gen_random_uuid(), '2023-10-02T10:00:00', '2023-10-02T19:00:00',
     (select id from Inspectieoperatie where schip_nr=2),
-    (select id from Bunkeroperatie where schip_nr = 2));
+    (select id from Bunkeroperatie where schip_nr = 2),
+ (select id from laadkade where locatie = 'Haven Rotterdam'));

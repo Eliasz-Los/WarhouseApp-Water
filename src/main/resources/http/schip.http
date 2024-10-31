@@ -1,0 +1,19 @@
+### POST voor scheepskapitein rol
+POST http://localhost:8180/realms/mineral_kdg/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id=mineral_client&client_secret={{secret}}&username=kapitanbomba&password=kapitan&grant_type=password&scope=openid
+
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+### GET request to example server
+GET http://localhost:8081/api/schip/1
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+> {%
+console.log(response.body);
+%}

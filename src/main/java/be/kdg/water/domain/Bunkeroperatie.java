@@ -16,8 +16,6 @@ public class Bunkeroperatie {
     private LocalDateTime tijdStip;
     @Enumerated(EnumType.STRING)
     private BunkerStatus status;
-//TODO: bunker status onnodig miss: Bunkeroperatie: "Deze hele operatie werd in de haven uitgevoerd
-// en om de scope te beperken bestaat deze operatie enkel uit het tijdstip en het scheepsnummer."
 
     public Bunkeroperatie(long schipNr, LocalDateTime tijdStip, BunkerStatus status) {
         this.schipNr = schipNr;
@@ -25,6 +23,10 @@ public class Bunkeroperatie {
         this.status = status;
     }
     protected Bunkeroperatie() {}
+
+    public UUID getId() {
+        return id;
+    }
 
     public long getSchipNr() {
         return schipNr;

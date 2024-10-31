@@ -16,7 +16,7 @@ public class Schip {
     @Enumerated(EnumType.STRING)
     private SchipStatus status;
 
-    @ManyToOne
+    @ManyToOne()
     private Laadkade laadkade;
 
     public Schip(String naam, long schipNr, double capaciteit, SchipStatus status) {
@@ -27,6 +27,11 @@ public class Schip {
     }
 
     protected Schip() {}
+
+
+    public UUID getId() {
+        return id;
+    }
 
     public String getNaam() {
         return naam;
@@ -42,6 +47,10 @@ public class Schip {
 
     public double getCapaciteit() {
         return capaciteit;
+    }
+
+    public Laadkade getLaadkade() {
+        return laadkade;
     }
 
     public void setCapaciteit(double capaciteit) {

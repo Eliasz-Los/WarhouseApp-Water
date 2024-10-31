@@ -24,6 +24,10 @@ public class Inspectieoperatie {
     }
     protected Inspectieoperatie() {}
 
+    public UUID getId() {
+        return id;
+    }
+
     public long getSchipNr() {
         return schipNr;
     }

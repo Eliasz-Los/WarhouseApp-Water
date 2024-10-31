@@ -14,11 +14,11 @@ public class Dockoperatie {
     private LocalDateTime arriveerTijd;
     private LocalDateTime vertrekTijd;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER)
     private Inspectieoperatie inspectieoperatie;
-    @OneToOne
+    @OneToOne(fetch = FetchType.EAGER)
     private Bunkeroperatie bunkeroperatie;
-    @ManyToOne
+    @ManyToOne()
     private Laadkade laadkade;
 
     public Dockoperatie(LocalDateTime arriveerTijd, LocalDateTime vertrekTijd) {
@@ -28,6 +28,10 @@ public class Dockoperatie {
 
     protected Dockoperatie() {}
 
+    public UUID getId() {
+        return id;
+    }
+
     public LocalDateTime getArriveerTijd() {
         return arriveerTijd;
     }
@@ -36,4 +40,15 @@ public class Dockoperatie {
         return vertrekTijd;
     }
 
+    public Inspectieoperatie getInspectieoperatie() {
+        return inspectieoperatie;
+    }
+
+    public Bunkeroperatie getBunkeroperatie() {
+        return bunkeroperatie;
+    }
+
+    public Laadkade getLaadkade() {
+        return laadkade;
+    }
 }
