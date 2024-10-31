@@ -4,6 +4,8 @@ import be.kdg.water.domain.Schip;
 import be.kdg.water.repository.SchipRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class SchipService {
  private final SchipRepository schipRepository;
@@ -12,7 +14,7 @@ public class SchipService {
         this.schipRepository = schipRepository;
     }
 
-  /*  public Schip OverzichtSchip(long schipNr) {
-        return schipRepository.findBySchipNr(schipNr);
-    }*/
+    public Optional<Schip> OverzichtSchip(long schipNr) {
+        return schipRepository.findSchipOperationsBySchipNr(schipNr);
+    }
 }
