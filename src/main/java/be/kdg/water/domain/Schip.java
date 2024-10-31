@@ -11,6 +11,7 @@ public class Schip {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     private String naam;
+    private long schipNr;
     private double capaciteit;
     @Enumerated(EnumType.STRING)
     private SchipStatus status;
@@ -18,8 +19,9 @@ public class Schip {
     @ManyToOne
     private Laadkade laadkade;
 
-    public Schip(String naam, double capaciteit,  SchipStatus status) {
+    public Schip(String naam, long schipNr, double capaciteit, SchipStatus status) {
         this.naam = naam;
+        this.schipNr = schipNr;
         this.capaciteit = capaciteit;
         this.status = status;
     }
@@ -28,6 +30,10 @@ public class Schip {
 
     public String getNaam() {
         return naam;
+    }
+
+    public long getSchipNr() {
+        return schipNr;
     }
 
     public void setNaam(String naam) {
