@@ -16,7 +16,7 @@ VALUES (gen_random_uuid(), 'Schip 1', 1, 1000.0, 8, 'DOCKED',
         (select id from laadkade where locatie = 'Haven Rotterdam'));
 
 -- Insert dummy data for Inspectieoperatie
-INSERT INTO Inspectieoperatie (id, schip_nr, tijd_stip, is_goedgekeurd)
+INSERT INTO Inspectieoperatie (id, schip_nr, tijd_stip, goedgekeurd)
 VALUES (gen_random_uuid(), 1, '2024-12-01T10:00:00', false),
        (gen_random_uuid(), 2, '2024-12-02T14:00:00', false);
 
