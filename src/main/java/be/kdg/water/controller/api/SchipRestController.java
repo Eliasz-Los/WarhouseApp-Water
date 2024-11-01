@@ -2,38 +2,47 @@ package be.kdg.water.controller.api;
 
 import be.kdg.water.controller.dto.*;
 import be.kdg.water.domain.Dockoperatie;
+import be.kdg.water.domain.Laadkade;
 import be.kdg.water.domain.Schip;
+import be.kdg.water.service.LaadkadeService;
 import be.kdg.water.service.SchipService;
 import jakarta.validation.Valid;
+import org.apache.coyote.Response;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api")
 public class SchipRestController {
     private final SchipService schipService;
+    private final LaadkadeService laadkadeService;
 
-    public SchipRestController(SchipService schipService) {
+    public SchipRestController(SchipService schipService, LaadkadeService laadkadeService) {
         this.schipService = schipService;
+        this.laadkadeService = laadkadeService;
     }
 
-    @GetMapping("schip/{schipNr}")
+    @GetMapping("schepen/{schipNr}")
     @PreAuthorize("hasAuthority('scheepskapitein')")
     public ResponseEntity<SchipDto> getSchip(@PathVariable long schipNr) {
         return this.schipService.OverzichtSchip(schipNr)
                 .map(s -> ResponseEntity.ok(this.mapToDto(s)))
                 .orElse(ResponseEntity.notFound().build());
     }
-    @PostMapping("schip")
+
+    @PostMapping("schepen")
     @PreAuthorize("hasAuthority('scheepskapitein')")
     public ResponseEntity<SchipDto> addSchip(@RequestBody @Valid SchipDto schipDto, BindingResult errors) {
         if (errors.hasErrors()) {
             return ResponseEntity.badRequest().build();
         }
+        Laadkade laadkade = laadkadeService.findLaadkadeByLocatie(schipDto.laadkade().locatie())
+                .orElseThrow(() -> new RuntimeException("Laadkade niet gevonden"));
 
         Schip schip = this.schipService.addSchip(
                 schipDto.naam(),
@@ -41,7 +50,7 @@ public class SchipRestController {
                 schipDto.capaciteit(),
                 schipDto.aankoopOrderNr(),
                 schipDto.status(),
-                schipDto.laadkade()
+                laadkade
         );
         return ResponseEntity.ok(this.mapToDto(schip));
     }

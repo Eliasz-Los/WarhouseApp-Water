@@ -10,17 +10,17 @@ client_id=mineral_client&client_secret={{secret}}&username=kapitanbomba&password
 %}
 
 ### GET request to example server
-GET http://localhost:8081/api/schip/1
+GET http://localhost:8081/api/schepen/1
 Accept: application/json
 Authorization: Bearer {{access_token}}
 
 > {%
-console.log(response.body);
+ console.log(response.body);
 %}
 
 
 ### POST voor nieuwe schip
-POST http://localhost:8081/api/schip
+POST http://localhost:8081/api/schepen
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -29,5 +29,8 @@ Authorization: Bearer {{access_token}}
     "schipNr": 3,
     "capaciteit": 5000,
     "aankoopOrderNr": 10,
-    "status": "DOCKED"
+    "status": "DOCKED",
+  "laadkade": {
+    "locatie": "Antwerpen"
+  }
 }

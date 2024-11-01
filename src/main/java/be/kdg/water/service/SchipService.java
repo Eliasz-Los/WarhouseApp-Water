@@ -2,6 +2,7 @@ package be.kdg.water.service;
 
 import be.kdg.water.controller.dto.LaadkadeDto;
 import be.kdg.water.controller.dto.SchipDto;
+import be.kdg.water.domain.Laadkade;
 import be.kdg.water.domain.Schip;
 import be.kdg.water.domain.util.SchipStatus;
 import be.kdg.water.repository.SchipRepository;
@@ -23,9 +24,9 @@ public class SchipService {
         return schipRepository.findSchipOperationsBySchipNr(schipNr);
     }
 
-    public Schip addSchip(String naam, long schipNr, double capaciteit, long aankoopOrderNr, SchipStatus status , LaadkadeDto laadkade) {
+    public Schip addSchip(String naam, long schipNr, double capaciteit, long aankoopOrderNr, SchipStatus status, Laadkade laadkade ) {
         try{
-            Schip schip = new Schip( naam, schipNr, capaciteit, aankoopOrderNr, status);
+            Schip schip = new Schip( naam, schipNr, capaciteit, aankoopOrderNr, status, laadkade);
             return schipRepository.save(schip);
         }catch (DataIntegrityViolationException ex) {
             throw new RuntimeException("Error saving schip", ex);
