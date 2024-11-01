@@ -4,32 +4,34 @@
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- Insert dummy data for Laadkade
-INSERT INTO laadkade (id, locatie) VALUES
-(gen_random_uuid(), 'Haven Antwerpen'),
-(gen_random_uuid(), 'Haven Rotterdam');
+INSERT INTO laadkade (id, locatie)
+VALUES (gen_random_uuid(), 'Haven Antwerpen'),
+       (gen_random_uuid(), 'Haven Rotterdam');
 
 -- Insert dummy data for Schip
-INSERT INTO Schip (id, naam,schip_nr, capaciteit_in_ton, aankoop_order_nr, status,  laadkade_id) VALUES
-(gen_random_uuid(), 'Schip 1', 1,1000.0, 8,'DOCKED'  ,(select id from laadkade where locatie = 'Haven Antwerpen')),
-(gen_random_uuid(), 'Schip 2', 2,2000.0, 9,'LOADING',(select id from laadkade where locatie = 'Haven Rotterdam'));
+INSERT INTO Schip (id, naam, schip_nr, capaciteit_in_ton, aankoop_order_nr, status, laadkade_id)
+VALUES (gen_random_uuid(), 'Schip 1', 1, 1000.0, 8, 'DOCKED',
+        (select id from laadkade where locatie = 'Haven Antwerpen')),
+       (gen_random_uuid(), 'Schip 2', 2, 2000.0, 9, 'LOADING',
+        (select id from laadkade where locatie = 'Haven Rotterdam'));
 
 -- Insert dummy data for Inspectieoperatie
-INSERT INTO Inspectieoperatie (id, schip_nr, tijd_stip, is_goedgekeurd) VALUES
-(gen_random_uuid(), 1, '2023-10-01T10:00:00', true),
-(gen_random_uuid(), 2, '2023-10-02T11:00:00', true);
+INSERT INTO Inspectieoperatie (id, schip_nr, tijd_stip, is_goedgekeurd)
+VALUES (gen_random_uuid(), 1, '2024-12-01T10:00:00', false),
+       (gen_random_uuid(), 2, '2024-12-02T14:00:00', false);
 
 -- Insert dummy data for Bunkeroperatie
-INSERT INTO Bunkeroperatie (id, schip_nr, tijd_stip, status) VALUES
-(gen_random_uuid(), 1, '2023-10-01T12:00:00', 'SCHEDULED'),
-(gen_random_uuid(), 2, '2023-10-02T13:00:00', 'IN_PROGRESS');
+INSERT INTO Bunkeroperatie (id, schip_nr, tijd_stip, status)
+VALUES (gen_random_uuid(), 1, '2024-12-01T12:00:00', 'SCHEDULED'),
+       (gen_random_uuid(), 2, '2024-12-02T16:00:00', 'IN_PROGRESS');
 
 -- Insert dummy data for Dockoperatie
-INSERT INTO Dockoperatie (id, arriveer_tijd, vertrek_tijd, inspectieoperatie_id, bunkeroperatie_id, laadkade_id) VALUES
-(gen_random_uuid(), '2023-10-01T09:00:00', '2023-10-01T18:00:00',
- (select id from Inspectieoperatie where schip_nr = 1),
- (select id from Bunkeroperatie where schip_nr = 1),
-   (select id from laadkade where locatie = 'Haven Antwerpen')),
-(gen_random_uuid(), '2023-10-02T10:00:00', '2023-10-02T19:00:00',
-    (select id from Inspectieoperatie where schip_nr=2),
-    (select id from Bunkeroperatie where schip_nr = 2),
- (select id from laadkade where locatie = 'Haven Rotterdam'));
+INSERT INTO Dockoperatie (id, arriveer_tijd, vertrek_tijd, inspectieoperatie_id, bunkeroperatie_id, laadkade_id)
+VALUES (gen_random_uuid(), '2024-12-01T09:00:00', '2024-12-01T14:00:00',
+        (select id from Inspectieoperatie where schip_nr = 1),
+        (select id from Bunkeroperatie where schip_nr = 1),
+        (select id from laadkade where locatie = 'Haven Antwerpen')),
+       (gen_random_uuid(), '2024-12-02T10:00:00', '2024-12-02T17:00:00',
+        (select id from Inspectieoperatie where schip_nr = 2),
+        (select id from Bunkeroperatie where schip_nr = 2),
+        (select id from laadkade where locatie = 'Haven Rotterdam'));

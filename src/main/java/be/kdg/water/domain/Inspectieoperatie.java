@@ -15,12 +15,12 @@ public class Inspectieoperatie {
     private UUID id;
     private long schipNr;
     private LocalDateTime tijdStip;
-    private boolean isGoedgekeurd; //default true
+    private boolean goedgekeurd; //default true
 
-    public Inspectieoperatie(long schipNr, LocalDateTime tijdStip, boolean isGoedgekeurd) {
+    public Inspectieoperatie(long schipNr, LocalDateTime tijdStip, boolean goedgekeurd) {
         this.schipNr = schipNr;
         this.tijdStip = tijdStip;
-        this.isGoedgekeurd = isGoedgekeurd;
+        this.goedgekeurd = goedgekeurd;
     }
     protected Inspectieoperatie() {}
 
@@ -37,6 +37,6 @@ public class Inspectieoperatie {
     }
 
     public boolean isGoedgekeurd() {
-        return isGoedgekeurd;
+        return goedgekeurd;
     }
 }
