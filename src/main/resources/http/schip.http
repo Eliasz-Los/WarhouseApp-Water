@@ -17,3 +17,17 @@ Authorization: Bearer {{access_token}}
 > {%
 console.log(response.body);
 %}
+
+
+### POST voor nieuwe schip
+POST http://localhost:8081/api/schip
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+    "naam": "Schip 3",
+    "schipNr": 3,
+    "capaciteit": 5000,
+    "aankoopOrderNr": 10,
+    "status": "DOCKED"
+}

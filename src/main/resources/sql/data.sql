@@ -1,7 +1,7 @@
 -- Nodig in begin anders werkt uuid_generate_v4() niet, omdat deze funcite bij default af staat
 -- CREATE EXTENSION IF NOT EXISTS "uuid-ossp"; Werkt niet lol
 -- Enable the pgcrypto extension ANDERE manier
-CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+-- CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- Insert dummy data for Laadkade
 INSERT INTO laadkade (id, locatie) VALUES
@@ -15,21 +15,21 @@ INSERT INTO Schip (id, naam,schip_nr, capaciteit_in_ton, aankoop_order_nr, statu
 
 -- Insert dummy data for Inspectieoperatie
 INSERT INTO Inspectieoperatie (id, schip_nr, tijd_stip, is_goedgekeurd) VALUES
-(gen_random_uuid(), 1, '2023-10-01T10:00:00', true),
-(gen_random_uuid(), 2, '2023-10-02T11:00:00', true);
+(gen_random_uuid(), 1, '2024-12-01T10:00:00', false),
+(gen_random_uuid(), 2, '2024-12-02T14:00:00', false);
 
 -- Insert dummy data for Bunkeroperatie
 INSERT INTO Bunkeroperatie (id, schip_nr, tijd_stip, status) VALUES
-(gen_random_uuid(), 1, '2023-10-01T12:00:00', 'SCHEDULED'),
-(gen_random_uuid(), 2, '2023-10-02T13:00:00', 'IN_PROGRESS');
+(gen_random_uuid(), 1, '2024-12-01T12:00:00', 'SCHEDULED'),
+(gen_random_uuid(), 2, '2024-12-02T16:00:00', 'IN_PROGRESS');
 
 -- Insert dummy data for Dockoperatie
 INSERT INTO Dockoperatie (id, arriveer_tijd, vertrek_tijd, inspectieoperatie_id, bunkeroperatie_id, laadkade_id) VALUES
-(gen_random_uuid(), '2023-10-01T09:00:00', '2023-10-01T18:00:00',
+(gen_random_uuid(), '2024-12-01T09:00:00', '2024-12-01T14:00:00',
  (select id from Inspectieoperatie where schip_nr = 1),
  (select id from Bunkeroperatie where schip_nr = 1),
    (select id from laadkade where locatie = 'Haven Antwerpen')),
-(gen_random_uuid(), '2023-10-02T10:00:00', '2023-10-02T19:00:00',
+(gen_random_uuid(), '2024-12-02T10:00:00', '2024-12-02T17:00:00',
     (select id from Inspectieoperatie where schip_nr=2),
     (select id from Bunkeroperatie where schip_nr = 2),
  (select id from laadkade where locatie = 'Haven Rotterdam'));

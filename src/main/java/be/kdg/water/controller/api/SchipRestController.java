@@ -4,12 +4,11 @@ import be.kdg.water.controller.dto.*;
 import be.kdg.water.domain.Dockoperatie;
 import be.kdg.water.domain.Schip;
 import be.kdg.water.service.SchipService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.stream.Collectors;
 
@@ -28,6 +27,23 @@ public class SchipRestController {
         return this.schipService.OverzichtSchip(schipNr)
                 .map(s -> ResponseEntity.ok(this.mapToDto(s)))
                 .orElse(ResponseEntity.notFound().build());
+    }
+    @PostMapping("schip")
+    @PreAuthorize("hasAuthority('scheepskapitein')")
+    public ResponseEntity<SchipDto> addSchip(@RequestBody @Valid SchipDto schipDto, BindingResult errors) {
+        if (errors.hasErrors()) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        Schip schip = this.schipService.addSchip(
+                schipDto.naam(),
+                schipDto.schipNr(),
+                schipDto.capaciteit(),
+                schipDto.aankoopOrderNr(),
+                schipDto.status(),
+                schipDto.laadkade()
+        );
+        return ResponseEntity.ok(this.mapToDto(schip));
     }
 
     private SchipDto mapToDto(Schip schip) {
