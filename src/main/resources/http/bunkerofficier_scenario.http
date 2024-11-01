@@ -1,0 +1,23 @@
+### Get access token with bunkerofficier
+
+POST http://localhost:8180/realms/mineral_kdg/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id=mineral_client&client_secret={{secret}}&username=cleanfrank&password=frank&grant_type=password&scope=openid
+
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+### POST plan bunkeroperatie as bunkerofficier
+
+POST http://localhost:8081/api/api/bunkeroperaties HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+    "schipNr": 3,
+    "tijdStip": "2024-12-01T12:00:00",
+    "status": "SCHEDULED"
+}

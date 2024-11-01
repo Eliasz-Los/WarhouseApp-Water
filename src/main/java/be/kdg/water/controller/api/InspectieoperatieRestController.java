@@ -12,10 +12,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
-public class InspectieoperatieController {
+public class InspectieoperatieRestController {
     private final InspectieoperatieService inspectieoperatieService;
 
-    public InspectieoperatieController(InspectieoperatieService inspectieoperatieService) {
+    public InspectieoperatieRestController(InspectieoperatieService inspectieoperatieService) {
         this.inspectieoperatieService = inspectieoperatieService;
     }
 
@@ -23,11 +23,6 @@ public class InspectieoperatieController {
     @PreAuthorize("hasAuthority('inspecteur')")
     public ResponseEntity<List<Inspectieoperatie>> getInspectieoperaties() {
         List<Inspectieoperatie> inspectieoperaties = inspectieoperatieService.getNietGoedgekeurdeInspectieoperaties();
-        if(inspectieoperaties.isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-        else {
-            return ResponseEntity.ok(inspectieoperaties);
-        }
+        return ResponseEntity.ok(inspectieoperaties);
     }
 }
