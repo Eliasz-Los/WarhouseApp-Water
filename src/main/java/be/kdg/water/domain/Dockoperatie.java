@@ -40,6 +40,10 @@ public class Dockoperatie {
         return vertrekTijd;
     }
 
+    public Boolean getDockoperatieStatus(){
+        return inspectieoperatie.isGoedgekeurd() && bunkeroperatie.getStatus().equals(BunkerStatus.COMPLETED);
+    }
+
     public Inspectieoperatie getInspectieoperatie() {
         return inspectieoperatie;
     }

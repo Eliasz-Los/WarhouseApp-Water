@@ -37,3 +37,5 @@ out/
 .vscode/
 #prive voor security
 /src/main/resources/http/http-client.private.env.json
+#prive voor security
+/src/main/resources/http/http-client.private.env.json

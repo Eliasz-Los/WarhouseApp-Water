@@ -1,0 +1,17 @@
+### Get access token with inspecteur
+
+POST http://localhost:8180/realms/mineral_kdg/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id=mineral_client&client_secret={{secret}}&username=filthyfrank&password=frank&grant_type=password&scope=openid
+
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+### Access list of open inspection operations via inspecteur role
+
+GET http://localhost:8081/api/inspectieoperaties HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
