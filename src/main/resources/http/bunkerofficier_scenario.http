@@ -19,5 +19,5 @@ Authorization: Bearer {{access_token}}
 {
     "schipNr": 3,
     "tijdStip": "2024-12-01T12:00:00",
-    "status": "SCHEDULED"
+    "status": "COMPLETED"
 }

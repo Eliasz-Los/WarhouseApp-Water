@@ -1,0 +1,22 @@
+### Copy this url in your browser
+http://localhost:8180/realms/mineral_kdg/protocol/openid-connect/auth?response_type=code&client_id=mineral_client&client_secret=Z0ocRCCvG0ZtYWN3AGYiiEFl1CkldC2P&redirect_uri=http://localhost:3333/callback&scope=openid&state=123456789
+
+//http://localhost:3333/callback?state=123456789&session_state=d7ffb3a6-a131-4338-8533-415c5226ef3c&iss=http%3A%2F%2Flocalhost%3A8180%2Frealms%2Fmineral_kdg&code=51836137-25bb-4d9d-9c7a-6b3fb88023c5.d7ffb3a6-a131-4338-8533-415c5226ef3c.031029ff-699a-4168-b830-6f45c81e2706
+
+### Get access token with inspecteur
+
+POST http://localhost:8180/realms/mineral_kdg/protocol/openid-connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id=mineral_client&client_secret={{secret}}}&grant_type=authorization_code&scope=openid&redirect_uri=http://localhost:3333/callback&code=9599ca52-38db-4c69-a3e0-5714f3e74f69.d7ffb3a6-a131-4338-8533-415c5226ef3c.031029ff-699a-4168-b830-6f45c81e2706
+
+//saving the access token
+> {%
+    client.global.set("access_token", response.body.access_token);
+%}
+
+### GET list of open inspection operations via inspecteur role
+
+GET http://localhost:8081/api/inspectieoperaties HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
