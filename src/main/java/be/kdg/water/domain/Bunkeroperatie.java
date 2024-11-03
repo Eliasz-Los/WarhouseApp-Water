@@ -39,4 +39,8 @@ public class Bunkeroperatie {
     public BunkerStatus getStatus() {
         return status;
     }
+
+    public void setStatus(BunkerStatus status) {
+        this.status = status;
+    }
 }

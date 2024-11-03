@@ -26,7 +26,7 @@ Authorization: Bearer {{access_token}}
 
 {
     "naam": "Schip b",
-    "schipNr": 1,
+    "schipNr": 3,
     "capaciteit": 5000,
     "aankoopOrderNr": 10,
     "status": "DOCKED",
@@ -37,6 +37,6 @@ Authorization: Bearer {{access_token}}
 
 
 ### GET status van schip
-GET http://localhost:8081/api/schepen/1/status
+GET http://localhost:8081/api/schepen/3/status
 Accept: application/json
 Authorization: Bearer {{access_token}}

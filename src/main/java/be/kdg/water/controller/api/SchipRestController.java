@@ -69,6 +69,7 @@ public class SchipRestController {
                     schip.getLaadkade().getId(),
                     schip.getLaadkade().getLocatie(),
                     schip.getLaadkade().getDockoperaties().stream()
+                            .filter(d -> d.getSchipNr() == schip.getSchipNr())
                             .map(this::mapToDtoD)
                             .collect(Collectors.toList())
             );
@@ -85,22 +86,33 @@ public class SchipRestController {
     }
 
     private DockoperatieDto mapToDtoD(Dockoperatie dockoperatie) {
+        InspectieoperatieDto inspectieoperatieDto = null;
+        BunkeroperatieDto bunkeroperatieDto = null;
+
+        if (dockoperatie.getInspectieoperatie() != null) {
+            inspectieoperatieDto = new InspectieoperatieDto(
+                    dockoperatie.getInspectieoperatie().getId(),
+                    dockoperatie.getInspectieoperatie().getSchipNr(),
+                    dockoperatie.getInspectieoperatie().getTijdStip(),
+                    dockoperatie.getInspectieoperatie().isGoedgekeurd()
+            );
+        }
+
+        if (dockoperatie.getBunkeroperatie() != null) {
+            bunkeroperatieDto = new BunkeroperatieDto(
+                    dockoperatie.getBunkeroperatie().getId(),
+                    dockoperatie.getBunkeroperatie().getSchipNr(),
+                    dockoperatie.getBunkeroperatie().getTijdStip(),
+                    dockoperatie.getBunkeroperatie().getStatus()
+            );
+        }
+
         return new DockoperatieDto(
                 dockoperatie.getId(),
                 dockoperatie.getArriveerTijd(),
                 dockoperatie.getVertrekTijd(),
-                new InspectieoperatieDto(
-                        dockoperatie.getInspectieoperatie().getId(),
-                        dockoperatie.getInspectieoperatie().getSchipNr(),
-                        dockoperatie.getInspectieoperatie().getTijdStip().toString(),
-                        dockoperatie.getInspectieoperatie().isGoedgekeurd()
-                ),
-                new BunkeroperatieDto(
-                        dockoperatie.getBunkeroperatie().getId(),
-                        dockoperatie.getBunkeroperatie().getSchipNr(),
-                        dockoperatie.getBunkeroperatie().getTijdStip(),
-                        dockoperatie.getBunkeroperatie().getStatus()
-                )
+                inspectieoperatieDto,
+                bunkeroperatieDto
         );
     }
 }

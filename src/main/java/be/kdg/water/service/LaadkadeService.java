@@ -17,4 +17,8 @@ public class LaadkadeService {
     public Optional<Laadkade> findLaadkadeByLocatie(String locatie) {
         return laadkadeRepository.findLaadkadeByLocatieIgnoreCase(locatie);
     }
+
+    public void saveLaadkade(Laadkade laadkade){
+        laadkadeRepository.save(laadkade);
+    }
 }

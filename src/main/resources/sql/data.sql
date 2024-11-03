@@ -18,12 +18,17 @@ VALUES (gen_random_uuid(), 'Schip 1', 1, 1000.0, 8,'DOCKED',
 -- Insert dummy data for Inspectieoperatie
 INSERT INTO Inspectieoperatie (id, schip_nr, tijd_stip, goedgekeurd)
 VALUES (gen_random_uuid(), 1, '2024-12-01T10:00:00', true),
-       (gen_random_uuid(), 2, '2024-12-02T14:00:00', true);
+       (gen_random_uuid(), 2, '2024-12-02T14:00:00', true),
+       (gen_random_uuid(), 30, '2024-12-01T10:00:00', false);
 
 -- Insert dummy data for Bunkeroperatie
 INSERT INTO Bunkeroperatie (id, schip_nr, tijd_stip, status)
 VALUES (gen_random_uuid(), 1, '2024-12-01T12:00:00', 'COMPLETED'),
-       (gen_random_uuid(), 2, '2024-12-02T16:00:00', 'IN_PROGRESS');
+       (gen_random_uuid(), 2, '2024-12-02T16:00:00', 'IN_PROGRESS'),
+       (gen_random_uuid(), 30, '2024-12-01T12:00:00', 'SCHEDULED'),
+       (gen_random_uuid(), 31, '2024-12-01T12:00:00', 'SCHEDULED'),
+       (gen_random_uuid(), 32, '2024-12-01T12:00:00', 'SCHEDULED'),
+       (gen_random_uuid(), 33, '2024-12-01T12:00:00', 'SCHEDULED');
 
 -- Insert dummy data for Dockoperatie
 INSERT INTO Dockoperatie (id, arriveer_tijd, vertrek_tijd, schip_nr,inspectieoperatie_id, bunkeroperatie_id, laadkade_id)

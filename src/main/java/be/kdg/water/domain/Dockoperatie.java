@@ -62,4 +62,16 @@ public class Dockoperatie {
     public Laadkade getLaadkade() {
         return laadkade;
     }
+
+    public void setLaadkade(Laadkade laadkade) {
+        this.laadkade = laadkade;
+    }
+
+    public void setBunkeroperatie(Bunkeroperatie bunkeroperatie) {
+        this.bunkeroperatie = bunkeroperatie;
+    }
+
+    public void setInspectieoperatie(Inspectieoperatie inspectieoperatie) {
+        this.inspectieoperatie = inspectieoperatie;
+    }
 }
