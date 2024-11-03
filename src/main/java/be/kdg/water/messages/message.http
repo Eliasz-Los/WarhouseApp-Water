@@ -1,0 +1,11 @@
+### POST request to example server
+POST http://localhost:15672/api/exchanges/%2F/water-exchange/publish
+Authorization: Basic user password
+Content-Type: application/json
+
+{
+  "properties": {},
+  "routing_key": "say.magazijn.eliasz",
+  "payload": "{\"name\":\"marcin\"}",
+  "payload_encoding": "string"
+}

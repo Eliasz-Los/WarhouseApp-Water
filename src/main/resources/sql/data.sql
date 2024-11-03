@@ -9,10 +9,10 @@ VALUES (gen_random_uuid(), 'Antwerpen'),
        (gen_random_uuid(), 'Rotterdam');
 
 -- Insert dummy data for Schip
-INSERT INTO Schip (id, naam, schip_nr, capaciteit_in_ton, aankoop_order_nr,status, laadkade_id)
-VALUES (gen_random_uuid(), 'Schip 1', 1, 1000.0, 8,'DOCKED',
+INSERT INTO Schip (id, naam, schip_nr, capaciteit_in_ton, aankoop_order_nr,grondstof_type,status, laadkade_id)
+VALUES (gen_random_uuid(), 'Schip 1', 1, 1000.0, 8,'Cement','DOCKED',
         (select id from laadkade where locatie = 'Antwerpen')),
-       (gen_random_uuid(), 'Schip 2', 2, 2000.0, 9, 'DOCKED',
+       (gen_random_uuid(), 'Schip 2', 2, 2000.0, 9,'Slak' ,'DOCKED',
         (select id from laadkade where locatie = 'Rotterdam'));
 
 -- Insert dummy data for Inspectieoperatie

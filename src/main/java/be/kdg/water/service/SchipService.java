@@ -5,6 +5,8 @@ import be.kdg.water.domain.Laadkade;
 import be.kdg.water.domain.Schip;
 import be.kdg.water.domain.util.BunkerStatus;
 import be.kdg.water.domain.util.SchipStatus;
+import be.kdg.water.messages.SenderController;
+import be.kdg.water.messages.dto.InkoopOrderMessage;
 import be.kdg.water.repository.SchipRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,28 +22,32 @@ public class SchipService {
  private final SchipRepository schipRepository;
  private final LaadkadeService laadkadeService;
  private final Logger logger = LoggerFactory.getLogger(SchipService.class);
-    private final DockoperatieService dockoperatieService;
+ private final DockoperatieService dockoperatieService;
+ private final SenderController senderController;
     @Value("${water.current-time}")
  private LocalDateTime currentTime;
 
-    public SchipService(SchipRepository schipRepository, LaadkadeService laadkadeService, DockoperatieService dockoperatieService) {
+    public SchipService(SchipRepository schipRepository, LaadkadeService laadkadeService, DockoperatieService dockoperatieService, SenderController senderController) {
         this.schipRepository = schipRepository;
         this.laadkadeService = laadkadeService;
         this.dockoperatieService = dockoperatieService;
+        this.senderController = senderController;
     }
 
     public Optional<Schip> OverzichtSchip(long schipNr) {
         return schipRepository.findSchipOperationsBySchipNr(schipNr);
     }
 
-    public Schip addSchip(String naam, long schipNr, double capaciteit, long aankoopOrderNr, SchipStatus status, Laadkade laadkade ) {
+    public Schip addSchip(String naam, long schipNr, double capaciteit, long aankoopOrderNr, String grondstof, SchipStatus status, Laadkade laadkade ) {
         try{
-            Schip schip = new Schip( naam, schipNr, capaciteit, aankoopOrderNr, status, laadkade);
+            Schip schip = new Schip( naam, schipNr, capaciteit, aankoopOrderNr, grondstof, status, laadkade);
             Dockoperatie dockoperatie = new Dockoperatie(currentTime, currentTime.plusHours(4), schipNr);
             dockoperatie.setLaadkade(laadkade);
             laadkade.getDockoperaties().add(dockoperatie);
             laadkadeService.saveLaadkade(laadkade);
             dockoperatieService.saveDockoperatie(dockoperatie);
+            InkoopOrderMessage inkoopOrderMessage = new InkoopOrderMessage(aankoopOrderNr, capaciteit, "Schip", grondstof, currentTime);
+            senderController.sendInkooporderOpmakenMessage(inkoopOrderMessage);
             return schipRepository.save(schip);
         }catch (DataIntegrityViolationException ex) {
             throw new RuntimeException("Error saving schip", ex);

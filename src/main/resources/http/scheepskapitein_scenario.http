@@ -29,6 +29,7 @@ Authorization: Bearer {{access_token}}
     "schipNr": 3,
     "capaciteit": 5000,
     "aankoopOrderNr": 10,
+    "grondstofType": "IJzererts",
     "status": "DOCKED",
   "laadkade": {
     "locatie": "Antwerpen"

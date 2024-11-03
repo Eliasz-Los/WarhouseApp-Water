@@ -50,6 +50,7 @@ public class SchipRestController {
                 schipDto.schipNr(),
                 schipDto.capaciteit(),
                 schipDto.aankoopOrderNr(),
+                schipDto.grondstofType(),
                 schipDto.status(),
                 laadkade
         );
@@ -80,6 +81,7 @@ public class SchipRestController {
                 schip.getSchipNr(),
                 schip.getCapaciteitInTon(),
                 schip.getAankoopOrderNr(),
+                schip.getGrondstofType(),
                 schip.getStatus(),
                 laadkadeDto
         );
