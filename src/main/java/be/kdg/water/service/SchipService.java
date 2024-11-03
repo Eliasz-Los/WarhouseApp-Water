@@ -62,12 +62,13 @@ public class SchipService {
             if(operatie.getInspectieoperatie() == null || operatie.getBunkeroperatie() == null){
                 return SchipStatus.DOCKED;
             }else if (operatie.getInspectieoperatie().isGoedgekeurd() && operatie.getBunkeroperatie().getStatus() == BunkerStatus.COMPLETED) {
-                return SchipStatus.DEPARTED;
+                 schip.setStatus(SchipStatus.DEPARTED);
             } else if (operatie.getBunkeroperatie().getStatus() == BunkerStatus.SCHEDULED || BunkerStatus.IN_PROGRESS == operatie.getBunkeroperatie().getStatus()) {
-                return SchipStatus.LOADING;
+                schip.setStatus(SchipStatus.LOADING);
             }
         }
-        return SchipStatus.DOCKED;
+        this.schipRepository.save(schip);
+        return schip.getStatus();
     }
 
 

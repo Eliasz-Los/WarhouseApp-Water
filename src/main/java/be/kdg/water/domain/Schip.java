@@ -63,18 +63,7 @@ public class Schip {
         return status;
     }
 
-
-    public SchipStatus checkStatus(){
-        LocalDateTime now = LocalDateTime.now();
-        var operaties = laadkade.getDockoperaties();
-        for (Dockoperatie operatie : operaties) {
-            if(operatie.getArriveerTijd().isBefore(now) && operatie.getVertrekTijd().isAfter(now)) {
-                if (operatie.getInspectieoperatie().getTijdStip().isBefore(operatie.getVertrekTijd()) && operatie.getBunkeroperatie().getTijdStip().isBefore(operatie.getVertrekTijd())) {
-                    return operatie.getInspectieoperatie().isGoedgekeurd() ? SchipStatus.LOADING : SchipStatus.DOCKED;
-                }
-            }
-        }
-
-        return SchipStatus.DEPARTED;
+    public void setStatus(SchipStatus status) {
+        this.status = status;
     }
 }
