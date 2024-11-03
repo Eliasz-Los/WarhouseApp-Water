@@ -17,21 +17,21 @@ VALUES (gen_random_uuid(), 'Schip 1', 1, 1000.0, 8,'DOCKED',
 
 -- Insert dummy data for Inspectieoperatie
 INSERT INTO Inspectieoperatie (id, schip_nr, tijd_stip, goedgekeurd)
-VALUES (gen_random_uuid(), 1, '2024-12-01T10:00:00', false),
-       (gen_random_uuid(), 2, '2024-12-02T14:00:00', false);
+VALUES (gen_random_uuid(), 1, '2024-12-01T10:00:00', true),
+       (gen_random_uuid(), 2, '2024-12-02T14:00:00', true);
 
 -- Insert dummy data for Bunkeroperatie
 INSERT INTO Bunkeroperatie (id, schip_nr, tijd_stip, status)
-VALUES (gen_random_uuid(), 1, '2024-12-01T12:00:00', 'SCHEDULED'),
+VALUES (gen_random_uuid(), 1, '2024-12-01T12:00:00', 'COMPLETED'),
        (gen_random_uuid(), 2, '2024-12-02T16:00:00', 'IN_PROGRESS');
 
 -- Insert dummy data for Dockoperatie
-INSERT INTO Dockoperatie (id, arriveer_tijd, vertrek_tijd, inspectieoperatie_id, bunkeroperatie_id, laadkade_id)
-VALUES (gen_random_uuid(), '2024-12-01T09:00:00', '2024-12-01T14:00:00',
+INSERT INTO Dockoperatie (id, arriveer_tijd, vertrek_tijd, schip_nr,inspectieoperatie_id, bunkeroperatie_id, laadkade_id)
+VALUES (gen_random_uuid(), '2024-12-01T09:00:00', '2024-12-01T14:00:00',1,
         (select id from Inspectieoperatie where schip_nr = 1),
         (select id from Bunkeroperatie where schip_nr = 1),
         (select id from laadkade where locatie = 'Antwerpen')),
-       (gen_random_uuid(), '2024-12-02T10:00:00', '2024-12-02T17:00:00',
+       (gen_random_uuid(), '2024-12-02T10:00:00', '2024-12-02T17:00:00',2,
         (select id from Inspectieoperatie where schip_nr = 2),
         (select id from Bunkeroperatie where schip_nr = 2),
         (select id from laadkade where locatie = 'Rotterdam'));

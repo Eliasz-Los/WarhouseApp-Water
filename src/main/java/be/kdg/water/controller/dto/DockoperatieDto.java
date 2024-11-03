@@ -7,6 +7,6 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public record DockoperatieDto(UUID id, LocalDateTime arriveerTijd, LocalDateTime vertrekTijd,
-                              InspectieoperatieDto inspectieoperatieDto,
-                              BunkeroperatieDto bunkeroperatieDto) {
+                              InspectieoperatieDto inspectieoperatie,
+                              BunkeroperatieDto bunkeroperatie) {
 }

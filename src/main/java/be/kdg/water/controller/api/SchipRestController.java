@@ -4,6 +4,7 @@ import be.kdg.water.controller.dto.*;
 import be.kdg.water.domain.Dockoperatie;
 import be.kdg.water.domain.Laadkade;
 import be.kdg.water.domain.Schip;
+import be.kdg.water.domain.util.SchipStatus;
 import be.kdg.water.service.LaadkadeService;
 import be.kdg.water.service.SchipService;
 import jakarta.validation.Valid;
@@ -53,6 +54,12 @@ public class SchipRestController {
                 laadkade
         );
         return ResponseEntity.ok(this.mapToDto(schip));
+    }
+
+    @GetMapping("schepen/{schipNr}/status")
+    @PreAuthorize("hasAuthority('scheepskapitein')")
+    public ResponseEntity<SchipStatus> checkStatus(@PathVariable long schipNr) {
+        return ResponseEntity.ok(this.schipService.checkStatus(schipNr));
     }
 
     private SchipDto mapToDto(Schip schip) {

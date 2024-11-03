@@ -10,7 +10,7 @@ client_id=mineral_client&client_secret={{secret}}&username=kapitanbomba&password
 %}
 
 ### GET request to example server
-GET http://localhost:8081/api/schepen/1
+GET http://localhost:8081/api/schepen/3
 Accept: application/json
 Authorization: Bearer {{access_token}}
 
@@ -25,8 +25,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-    "naam": "Schip 3",
-    "schipNr": 3,
+    "naam": "Schip b",
+    "schipNr": 1,
     "capaciteit": 5000,
     "aankoopOrderNr": 10,
     "status": "DOCKED",
@@ -34,3 +34,9 @@ Authorization: Bearer {{access_token}}
     "locatie": "Antwerpen"
   }
 }
+
+
+### GET status van schip
+GET http://localhost:8081/api/schepen/1/status
+Accept: application/json
+Authorization: Bearer {{access_token}}

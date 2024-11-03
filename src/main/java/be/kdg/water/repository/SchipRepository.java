@@ -9,14 +9,17 @@ import java.util.UUID;
 
 public interface SchipRepository extends JpaRepository<Schip, UUID> {
 
-    @Query("""
-        select s
-        from Schip s
-        left join Laadkade l on s.laadkade.id = l.id
-        left join Dockoperatie d on d.laadkade.id = l.id
-        left join Inspectieoperatie i on s.schipNr = i.schipNr
-        left join Bunkeroperatie b on s.schipNr = b.schipNr
-        where s.schipNr = :schipNr
-    """)
-    Optional<Schip> findSchipOperationsBySchipNr(long schipNr);
+@Query("""
+    select s
+    from Schip s
+    left join  s.laadkade l
+    left join  l.dockoperaties d
+    left join  d.inspectieoperatie i on s.schipNr = i.schipNr
+    left join  d.bunkeroperatie b on s.schipNr = b.schipNr
+    where s.schipNr = :schipNr
+""")
+Optional<Schip> findSchipOperationsBySchipNr(long schipNr);
+
+
+    Optional<Schip> findSchipBySchipNr(long schipNr);
 }
